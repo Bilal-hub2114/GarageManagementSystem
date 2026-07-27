@@ -6,7 +6,9 @@ public class Vehicle {
     private String model;
     private int mileage;
 
+public Vehicle(){
 
+}
     public Vehicle(int id, int customerId, String plateNumber, String brand, String model, int mileage) {
         this.id = id;
         this.customerId = customerId;
