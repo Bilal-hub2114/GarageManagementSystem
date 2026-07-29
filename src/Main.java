@@ -16,6 +16,7 @@ public class Main{
             System.out.println("1 - Yeni Müşteri Ekle");
             System.out.println("2 - Garaja Yeni Arak Çek");
             System.out.println("3 - Araca İşlem/Yazılım Kaydı Gir");
+            System.out.println("4 - Tüm Müşteri ve Araçları Listele");
             System.out.println("0 - Sistemi Kapat");
             System.out.println(" ======================================");
 
@@ -67,6 +68,10 @@ public class Main{
                     double price = scanner.nextDouble();
 
                     serviceDAO.addService(vehicleId, serviceName,description,price);
+                    break;
+                case 4:
+                    customerDAO.listAllCustomers();
+                    vehicleDAO.listAllVehicles();
                     break;
                 case 0:
                     System.out.println("Sistem kapatalıyor, İyi çalışmalar...");

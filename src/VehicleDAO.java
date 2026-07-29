@@ -1,6 +1,7 @@
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 
 public class VehicleDAO {
     public void addVehicle(Vehicle vehicle, int customerId){
@@ -20,6 +21,27 @@ public class VehicleDAO {
         }
         catch(SQLException e){
             System.out.println("Araç eklenirken motor tekledi!");
+            e.printStackTrace();
+        }
+    }
+    public void listAllVehicles(){
+        String query= "SELECT * FROM vehicles";
+
+        try(Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt= conn.prepareStatement(query);
+        ResultSet rs= pstmt.executeQuery()){
+            System.out.println("\n --- KAYITLI MÜŞTERİ LİSTESİ");
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                String name = rs.getString("name");
+                String phone = rs.getString("phone");
+                System.out.println("ID: "+ id +" | Ad: "+name +" | Telefon: "+ phone );
+
+            }
+            System.out.println("---------------------------------------");
+        }
+        catch(SQLException e){
+            System.out.println("Müşteriler listelenriken hata oluştu!");
             e.printStackTrace();
         }
     }
