@@ -1,24 +1,85 @@
+import java.util.Scanner;
 public class Main{
     public static void main(String[] args){
-
-
-        Customer newCustomer = new Customer();
-        newCustomer.setName("Yunus Balık");
-        newCustomer.setPhone("0555 456 8789");
-        Vehicle newVehicle = new Vehicle();
-        newVehicle.setPlateNumber("34 APZ 567");
-        newVehicle.setBrand("Volswagen");
-        newVehicle.setModel("Golf GTI");
-
-        CustomerDAO customerDAO=new CustomerDAO();
-
-        System.out.println("Sistem başlatıldı, müşteri veritabanına gönderiliyor...");
-        customerDAO.addCustomer(newCustomer);
-
+        Scanner scanner = new Scanner(System.in);
+        CustomerDAO customerDAO = new CustomerDAO();
         VehicleDAO vehicleDAO = new VehicleDAO();
-        System.out.println("Motor çalışıtırıldı, araç garaja alınıyor...");
-        vehicleDAO.addVehicle(newVehicle,1);
+        ServiceDAO serviceDAO = new ServiceDAO();
 
+        boolean systemRunning = true;
+
+        System.out.println("Garaj Yönetim Sistemine Hoş Geldiniz! ");
+
+        while(systemRunning){
+
+            System.out.println("\n ======================================");
+            System.out.println("1 - Yeni Müşteri Ekle");
+            System.out.println("2 - Garaja Yeni Arak Çek");
+            System.out.println("3 - Araca İşlem/Yazılım Kaydı Gir");
+            System.out.println("0 - Sistemi Kapat");
+            System.out.println(" ======================================");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch(choice){
+                case 1:
+                    System.out.println("Müşteri Adı Soyadı: ");
+                    String name = scanner.nextLine();
+                    System.out.println("Telefon Numarası: ");
+                    String phone = scanner.nextLine();
+
+                    Customer newCustomer = new Customer();
+                    newCustomer.setName(name);
+                    newCustomer.setPhone(phone);
+
+                    customerDAO.addCustomer(newCustomer);
+                    break;
+                case 2:
+                    System.out.println("Müşteri ID (Aracın zimmetleneceği kişi): ");
+                    int customerId= scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Araç Plakası: ");
+                    String plate = scanner.nextLine();
+                    System.out.println("Marka: ");
+                    String brand = scanner.nextLine();
+                    System.out.println("Model: ");
+                    String model = scanner.nextLine();
+
+                    Vehicle newVehicle = new Vehicle();
+                    newVehicle.setPlateNumber(plate);
+                    newVehicle.setBrand(brand);
+                    newVehicle.setModel(model);
+
+                    vehicleDAO.addVehicle(newVehicle, customerId);
+                    break;
+                case 3:
+                    System.out.println("İşlem yapılacak Araç ID: ");
+                    int vehicleId= scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Yapılan İşlem (Örn: Stage 1 Yazılım): ");
+                    String serviceName = scanner.nextLine();
+                    System.out.println("İşlem Detayı: ");
+                    String description = scanner.nextLine();
+                    System.out.println("Fiyat (TL): ");
+                    double price = scanner.nextDouble();
+
+                    serviceDAO.addService(vehicleId, serviceName,description,price);
+                    break;
+                case 0:
+                    System.out.println("Sistem kapatalıyor, İyi çalışmalar...");
+                    systemRunning = false;
+                    break;
+                default:
+                    System.out.println("Hatalı seçim yaptınız, lütfen tekrar deneyiniz...");
+
+
+
+            }
+        }
+        scanner.close();
 
     }
 }
