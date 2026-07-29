@@ -24,18 +24,47 @@ public class VehicleDAO {
             e.printStackTrace();
         }
     }
+    public void listVehiclesWithOwners(){
+        String query =" SELECT "+ " c.name AS customer_name, " + " c.phone AS customer_phone,"+" v.id AS vehicle_id,"+" v.plate_number,"+" v.brand,"+"v.model"+" FROM vehicles v "+ "INNER JOIN customers c ON v.customer_id = c.id";
+
+        try(Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        ResultSet rs = pstmt.executeQuery()){
+            System.out.println("\n --- MASTER GARAJ RAPORU (ARAÇ & SAHİP EŞLEŞMESİ) ---");
+
+            while (rs.next()){
+                int vehicleId= rs.getInt("vehicle_id");
+                String ownerName = rs.getString("customer_name");
+                String ownerPhone = rs.getString("customer_phone");
+                String plate = rs.getString("plate_number");
+                String brandModel= rs.getString("brand")+ " "+ rs.getString("model");
+                System.out.println("ARAÇ ID: "+ vehicleId + " | Plaka: "+ plate + " ("+ brandModel+") ");
+                System.out.println("Araç Sahibi: "+ ownerName +" - TEL: "+ownerPhone);
+                System.out.println("---------------------------------------");
+
+            }
+            System.out.println("---------------------------------------");
+
+        }
+        catch(SQLException e){
+            System.out.println("Master liste çekilirken motor tekledi!");
+            e.printStackTrace();
+        }
+    }
     public void listAllVehicles(){
         String query= "SELECT * FROM vehicles";
 
         try(Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt= conn.prepareStatement(query);
         ResultSet rs= pstmt.executeQuery()){
-            System.out.println("\n --- KAYITLI MÜŞTERİ LİSTESİ");
+            System.out.println("\n --- GARAJDAKİ ARAÇLAR LİSTESİ ---");
             while (rs.next()) {
                 int id = rs.getInt("id");
-                String name = rs.getString("name");
-                String phone = rs.getString("phone");
-                System.out.println("ID: "+ id +" | Ad: "+name +" | Telefon: "+ phone );
+                int customerId = rs.getInt("customer_id");
+                String plate = rs.getString("plate_number");
+                String brand = rs.getString("brand");
+                String model = rs.getString("model");
+                System.out.println("ARAÇ ID: "+ id +" | Sahip ID: "+customerId +" | Plaka: "+ plate + " | Marka: " +brand+" "+ model);
 
             }
             System.out.println("---------------------------------------");

@@ -17,6 +17,9 @@ public class Main{
             System.out.println("2 - Garaja Yeni Arak Çek");
             System.out.println("3 - Araca İşlem/Yazılım Kaydı Gir");
             System.out.println("4 - Tüm Müşteri ve Araçları Listele");
+            System.out.println("5 - Aracın Servis Geçmişini ve Toplam Faturayı Göster");
+            System.out.println("6 - Araçları Sahip Bilgileriyle Listele (Master Rapor)");4
+
             System.out.println("0 - Sistemi Kapat");
             System.out.println(" ======================================");
 
@@ -72,6 +75,15 @@ public class Main{
                 case 4:
                     customerDAO.listAllCustomers();
                     vehicleDAO.listAllVehicles();
+                    break;
+                case 5:
+                    System.out.println("Servis geçmişini görmek istediğiniz Araç ID: ");
+                    int queryVehicleId= scanner.nextInt();
+                    scanner.nextLine();
+                    serviceDAO.listServicesByVehicle(queryVehicleId);
+                    break;
+                case 6:
+                    vehicleDAO.listVehiclesWithOwners();
                     break;
                 case 0:
                     System.out.println("Sistem kapatalıyor, İyi çalışmalar...");
