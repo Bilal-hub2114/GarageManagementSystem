@@ -18,7 +18,9 @@ public class Main{
             System.out.println("3 - Araca İşlem/Yazılım Kaydı Gir");
             System.out.println("4 - Tüm Müşteri ve Araçları Listele");
             System.out.println("5 - Aracın Servis Geçmişini ve Toplam Faturayı Göster");
-            System.out.println("6 - Araçları Sahip Bilgileriyle Listele (Master Rapor)");4
+            System.out.println("6 - Araçları Sahip Bilgileriyle Listele (Master Rapor)");
+            System.out.println("7 - Aracı Garajdan Taburcu Et (Sistemden Sil)");
+            System.out.println("8 - Müşteri Telefon Numarasını ve ID' sini Güncelle");
 
             System.out.println("0 - Sistemi Kapat");
             System.out.println(" ======================================");
@@ -85,6 +87,21 @@ public class Main{
                 case 6:
                     vehicleDAO.listVehiclesWithOwners();
                     break;
+                case 7:
+                    System.out.println("Garajdan taburcu edilecek (Silinecek) Araç ID: ");
+                    int deleteVehicleId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    vehicleDAO.deleteVehicle(deleteVehicleId);
+                    break;
+                case 8:
+                    System.out.println("Telefonu güncellenecek Müşteri ID: ");
+                    int updateCustomerId= scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("Yeni Telefon Numarası: ");
+                    String newPhone = scanner.nextLine();
+
+                    customerDAO.updateCustomerPhone(updateCustomerId, newPhone);
                 case 0:
                     System.out.println("Sistem kapatalıyor, İyi çalışmalar...");
                     systemRunning = false;

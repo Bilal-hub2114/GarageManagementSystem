@@ -19,7 +19,7 @@ public class CustomerDAO {
             System.out.println("Müşteri eklenirken hata oluştu!");
             e.printStackTrace();
         }
-    }{}
+    }
     public void listAllCustomers(){
         String query = "SELECT * FROM customers";
 
@@ -40,6 +40,31 @@ public class CustomerDAO {
         }
         catch (SQLException e){
             System.out.println("Müşteriler listelenirken hata oluştu!");
+            e.printStackTrace();
+        }
+    }
+    public void updateCustomerPhone(int customerId, String newPhone){
+        String query = "UPDATE customers SET phone = ? WHERE id = ?";
+
+        try(Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement(query)){
+
+            pstmt.setString(1,newPhone);
+            pstmt.setInt(2,customerId);
+
+            int rowsAffected = pstmt.executeUpdate();
+
+            if(rowsAffected > 0){
+                System.out.println(customerId+" ID' li müşterinizin telefon numarası başarıyla güncellendi.");
+
+            }
+            else{
+                System.out.println("Sistemde "+ customerId + " ID' sine sahip müşteri bulunamadı!");
+            }
+
+        }
+        catch(SQLException e){
+            System.out.println("Müşterinin numarası güncellenirken motor tekledi!");
             e.printStackTrace();
         }
     }

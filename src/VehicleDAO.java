@@ -51,6 +51,25 @@ public class VehicleDAO {
             e.printStackTrace();
         }
     }
+    public void deleteVehicle(int vehicleId){
+        String query = "DELETE FROM vehicles WHERE id = ?";
+
+        try(Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt= conn.prepareStatement(query)){
+            pstmt.setInt(1,vehicleId);
+            int rowsAffected = pstmt.executeUpdate();
+            if(rowsAffected>0){
+                System.out.println(vehicleId + " ID' li araç garajdan başarıyla taburcu edildi (Sistemden silindi)!");
+            }
+            else{
+                System.out.println(" Garajda "+vehicleId+ " ID' sine sahip bir araç bulunamadı.");
+            }
+        }
+        catch(SQLException e){
+            System.out.println("Araç taburcu edilirken motor tekledi!");
+            e.printStackTrace();
+        }
+    }
     public void listAllVehicles(){
         String query= "SELECT * FROM vehicles";
 
