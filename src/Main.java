@@ -95,13 +95,18 @@ public class Main{
                     vehicleDAO.deleteVehicle(deleteVehicleId);
                     break;
                 case 8:
-                    System.out.println("Telefonu güncellenecek Müşteri ID: ");
+                    System.out.println("\n --- GÜNCELLEME İÇİN MÜŞTERİ LİSTESİ ---");
+                    customerDAO.listAllCustomers();
+
+                    System.out.print("Telefonu güncellenecek Müşteri ID: ");
                     int updateCustomerId= scanner.nextInt();
                     scanner.nextLine();
+
                     System.out.println("Yeni Telefon Numarası: ");
                     String newPhone = scanner.nextLine();
 
                     customerDAO.updateCustomerPhone(updateCustomerId, newPhone);
+                    break;
                 case 0:
                     System.out.println("Sistem kapatalıyor, İyi çalışmalar...");
                     systemRunning = false;
